@@ -1,0 +1,36 @@
+
+[tool.poetry]
+name = "fake-news-detection"
+version = "1.0.0"
+description = "A machine learning based Fake News Detection System"
+authors = ["Idrees Zazai", "Hamdan Yasir", "Farman Afridi"]
+readme = "README.md"
+packages = [{ include = "fake_news_detector", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.14"
+pandas = "^2.3"
+scikit-learn = "^1.7"
+beautifulsoup4 = "^4.14"
+httpx = "^0.28"
+streamlit = "^1.50"
+fastapi = "^0.120"
+uvicorn = { version = "^0.38", extras = ["standard"] }
+joblib = "^1.5"
+google-genai = "^3.12.0"
+python-dotenv = "^1.2.4"
+playwright = "^1.66.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4"
+pytest-asyncio = "^1.2"
+pyinstaller = "^6.16"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
